@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Manipulation Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    #output {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+    }
+
+    .item {
+      color: blue;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>DOM Manipulation Practice</h1>
+  <button id="changeColor">Change Background Color</button>
+  <button id="addItem">Add List Item</button>
+  <button id="removeItem">Remove Last Item</button>
+  <button id="displayMessage">Display Message</button>
+
+  <ul id="itemList">
+    <li class="item">Item 1</li>
+    <li class="item">Item 2</li>
+    <li class="item">Item 3</li>
+  </ul>
+
+  <input type="text" id="userInput" placeholder="Enter some text" />
+  <div id="output">Output will be displayed here.</div>
+
+  <script>
+  
+document.getElementById("changeColor").onclick=()=>document.body.style.backgroundColor="aliceblue";
+document.getElementById("addItem").onclick=()=>{
+  let li=document.createElement("li");
+  li.textContent="New Element";
+  document.getElementById("itemList").appendChild(li);
+}
+ document.getElementById("removeItem").onclick=()=>{
+  let ul=document.getElementById("itemList");
+  if(ul.lastElementChild)ul.lastElementChild.remove();
+ }
+ document.getElementById("userInput").onkeyup=(e)=>{
+document.getElementById("output").textContent=e.target.value;
+ }
+document.getElementById("displayMessage").onclick=()=>{
+  document.getElementById("output").textContent=e.target.value;
+}
+  </script>
+</body>
+
+</html>
